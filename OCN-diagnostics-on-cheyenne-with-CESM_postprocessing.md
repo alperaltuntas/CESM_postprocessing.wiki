@@ -165,7 +165,7 @@ and reduce ncpus and mpiprocs. For example:
 ### Step 6. 
 - Once the averager generates all the necessary files, run the ocn_diagnostics job to generate the plots and HTML files:
 
-     qsub ocn_diagnostics
+      qsub ocn_diagnostics
 
 - You may check the progress of the diagnostics tool by viewing the log file in logs/ directory.
 
