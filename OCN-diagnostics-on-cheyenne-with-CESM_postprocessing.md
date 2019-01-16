@@ -1,4 +1,4 @@
-#### Step 0. 
+### Step 0. 
 Install CESM_postprocessing (MOM6 branch) as follows:
 
 - First, clone the following repository:
@@ -9,7 +9,7 @@ https://github.com/alperaltuntas/CESM_postprocessing.git
 	cd CESM_postprocessing
 	./create_python_env -machine cheyenne
 ```
-#### Step 1. 
+### Step 1. 
 
 Add the directory to the diagnostics tool as an environment variable on cheyenne as follows: 
 (Change ```[path-to-CESM_postprocessing]``` in the following commands to the actual path of your CESM_postprocessing copy)
@@ -39,7 +39,7 @@ Add the directory to the diagnostics tool as an environment variable on cheyenne
 **Note:** Step 0 and 1 are needed only once.
 See cheyenne quickstart guide for additional information: https://github.com/NCAR/CESM_postprocessing/wiki/cheyenne-and-DAV-quick-start-guide 	
 
-#### Step 2. 
+### Step 2. 
 Each time before running the tool, activate the CESM_postprocessing virtualenv:
 
     cesm_pp_activate
@@ -48,12 +48,12 @@ You may deactivate the virtual environment using the following command when you 
 
     deactivate
 
-#### Step 3. 
+### Step 3. 
 Create a postprocessing instance for a CESM case using the create_postprocess script. The create_postprocess script will place the postprocessing configuration files (XML files) to be edited by the user, job submission scripts, and other useful scripts within the given path. The path may either be the actual caseroot, or alternatively, another directory (in case you do not have permissions to write into the caseroot). Note that the path you provide when executing create_postprocess must be an absolute path! 
 
     create_postprocess --caseroot [fully-qualified-path-to-caseroot]
 
-#### Step 4. 
+### Step 4. 
 CD into the directory you provided when executing create_postprocess. Within the directory, you will see a number of XML files and job submission scripts. These files include parameters to configure the diagnostics tool. Each parameter in these files is preceded by its description and valid values. For ocean diagnostics, the following two XML files are to be edited:
 
 1. **env_postprocess.xml:** This is the main configuration file. It includes some general parameters such as case name and archive directory. Change the values of the following parameters in env_postprocess.xml file:
@@ -116,37 +116,62 @@ CD into the directory you provided when executing create_postprocess. Within the
 
     ```OCNDIAG_MODEL_TIMESERIES```: Set this parameter to TRUE to generate timeseries plots. Currently, for MOM6 diagnostics, this is unavailable.
 
+    ```OCNDIAG_VERTICAL```: Number of vertical ocn levels. For MOM6, set this to 34.
+
+    ```OCNDIAG_FLUXOBSDIR_CPL7```: For MOM6, change this as ```$OCNDIAG_OBSROOTPATH/fluxes/Data/a.b27.03_tx0.66v1```
+
+    ```OCNDIAG_FLUXOBSFILE_CPL7```: For MOM6, change this as ```a.b27.03.mean.1984-2006_tx0.66v1.nc```
+
     ```OCNDIAG_YEAR0```: Model start year for diagnostics
     ```OCNDIAG_YEAR1```: Model end year for diagnostics
+
+    ```OCNDIAG_PYAVG_MODELCASE_VARLIST```: variable list for pyAverager. For MOM6, change this as: ```""temp,salt,u,v,SSH,MLD_003,MLD_0125,KPP_OBLdepth,SSV,SSU,speed,ustar,hfds,rsntds,sfdsi,hfsnthermds,rlntds,hfsso,evs,precip,prsn,friver,taux,tauy,rhoinsitu"```
+
     ```OCNDIAG_TSERIES_YEAR0```: Model start year for timeseries diagnostics
     ```OCNDIAG_TSERIES_YEAR1```: Model start year for timeseries diagnostics
 
-#### Step 5. 
-After having finished editing the xml files, run the ocn_averages tool to generate time history averages, climatologies, etc.. Run the following command to submit the ocn_averages job:
+    - For MOM6, some of the diagnostics are not available yet. Set the following parameters to ```FALSE```, in order to exclude the corresponding unavailable diagnostics.: ```OCNDIAG_MVO_PM_FLD3DZA```, ```OCNDIAG_MVO_PM_MOC```, ```OCNDIAG_MVO_PM_WBC```, ```OCNDIAG_MVO_PM_SEAS```, ```OCNDIAG_MVO_PM_PASSIVEZ```, ```OCNDIAG_MVO_PM_VELISOPZ```, ```OCNDIAG_MVO_PM_KAPPAZ```, ```OCNDIAG_MVO_PM_VECV```, ```OCNDIAG_MVO_PM_BASINAVGTS```, ```OCNDIAG_MVO_PM_REGIONALTS```, ```OCNDIAG_MOMTS_PM_GA```
 
-$ qsub ocn_averages
+### Step 5. 
 
-You may check the progress of the averager by viewing the log file in logs/ directory.
+After having finished editing the xml files, run the ocn_averages tool to generate time history averages, climatologies, etc.. 
 
-Note: if it is a high-resolution case, or if it is a long run (200 years or more), open ocn_averages job submission file and reduce the number of task per node so as to increase the available memory for each task. To do so, edit the following line:
-#PBS -l select=4:ncpus=18:mpiprocs=18
+- For MOM6, before running the ocn_averages tool, copy ocean_geometry.nc file to ```$DOUT_S_ROOT/ocn/hist/```
+
+- Then, run the following command to submit the ocn_averages job:
+
+      qsub ocn_averages
+
+- Once the ocn_averages job begins, you may check the progress of the averager by viewing the log file in logs/ directory.
+
+**Note:** if it is a high-resolution case, or if it is a long run (200 years or more), open ocn_averages job submission file and reduce the number of task per node so as to increase the available memory for each task. To do so, edit the following line:
+
+    #PBS -l select=4:ncpus=18:mpiprocs=18
 
 and reduce ncpus and mpiprocs. For example:
-#PBS -l select=4:ncpus=4:mpiprocs=4
 
-Step 6. Once the averager generates all the necessary files, run the ocn_diagnostics job to generate the plots and HTML files:
+    #PBS -l select=4:ncpus=4:mpiprocs=4
 
-$ qsub ocn_diagnostics
+### Step 6. 
+- Once the averager generates all the necessary files, run the ocn_diagnostics job to generate the plots and HTML files:
 
-You may check the progress of the diagnostics tool by viewing the log file in logs/ directory.
+     qsub ocn_diagnostics
 
-Step 7. Once the tool successfully completes generating ocean diagnostics, you may view them using Firefox. The web pages and png files will be placed in OCNDIAG_WORKDIR directory.
+- You may check the progress of the diagnostics tool by viewing the log file in logs/ directory.
 
-To get the path to the main diagnostics page, open the latest file in web_dirs/ directory. CD into OCNDIAG_WORKDIR directory and run the following command:
+### Step 7. 
+- Once the tool successfully completes generating ocean diagnostics, you may view them using Firefox. The web pages and png files will be placed in ```OCNDIAG_WORKDIR``` directory.
 
-$ firefox index.html
+- To get the path to the main diagnostics page that has just been created, open the latest file in ```web_dirs/``` directory. CD into ```OCNDIAG_WORKDIR``` directory and run the following command:
 
-Note: Make sure to provide -Y flag when running the ssh command to connect to cheyenne. Otherwise, graphics applications like firefox won’t work.
+      firefox index.html
+
+  Note: Make sure to provide -Y flag when running the ssh command to connect to cheyenne. Otherwise, graphics applications like firefox won’t work.
+
+### Step 8.
+After the diagnostics are generated, and if you have permissions, you can post the diagnostics online by running the following script:
+
+    ./copy_html
 
 
 
