@@ -32,7 +32,7 @@ Add the directory to the diagnostics tool as an environment variable on cheyenne
     ```
     then, source the file as follows:
     ```
-    source .bash_profile
+    source ~/.bash_profile
     ```
 
 
