@@ -66,10 +66,12 @@ CD into the directory you provided when executing create_postprocess. Within the
     ```OCN_GRID```: set this to your ocn grid name. Examples are ```gx1v7``` (1-degree), ```tx0.1v3``` (high-res), etc. For MOM6, this should be set to ```tx0.66v1```
 
     ```ICE_GRID:```: this should be the same as ```OCN_GRID```.
+
     ```ICE_NX```: If you plan to run ice diagnostics, set this to 540 (for MOM6, tx0.66v1 grid)
+
     ```ICE_NY```: If you plan to run ice diagnostics, set this to 458 (for MOM6, tx0.66v1 grid)
 
-    ```GLOBAL_WEBHOST:``` If you plan to post your diagnostics online, set this to burnt.cgd.ucar.edu
+    ```GLOBAL_WEBHOST:``` If you plan to post your diagnostics online, set this to ```burnt.cgd.ucar.edu```
 
     ```GLOBAL_WEBLOGIN:``` If you plan to post your diagnostics online, set this to your NCAR username.
 
@@ -126,11 +128,13 @@ CD into the directory you provided when executing create_postprocess. Within the
     ```OCNDIAG_FLUXOBSFILE_CPL7```: For MOM6, change this as ```a.b27.03.mean.1984-2006_tx0.66v1.nc```
 
     ```OCNDIAG_YEAR0```: Model start year for diagnostics
+
     ```OCNDIAG_YEAR1```: Model end year for diagnostics
 
     ```OCNDIAG_PYAVG_MODELCASE_VARLIST```: variable list for pyAverager. For MOM6, change this as: ```""temp,salt,u,v,SSH,MLD_003,MLD_0125,KPP_OBLdepth,SSV,SSU,speed,ustar,hfds,rsntds,sfdsi,hfsnthermds,rlntds,hfsso,evs,precip,prsn,friver,taux,tauy,rhoinsitu"```
 
     ```OCNDIAG_TSERIES_YEAR0```: Model start year for timeseries diagnostics
+
     ```OCNDIAG_TSERIES_YEAR1```: Model start year for timeseries diagnostics
 
     - For MOM6, some of the diagnostics are not available yet. Set the following parameters to ```FALSE```, in order to exclude the corresponding unavailable diagnostics.: ```OCNDIAG_MVO_PM_FLD3DZA```, ```OCNDIAG_MVO_PM_MOC```, ```OCNDIAG_MVO_PM_WBC```, ```OCNDIAG_MVO_PM_SEAS```, ```OCNDIAG_MVO_PM_PASSIVEZ```, ```OCNDIAG_MVO_PM_VELISOPZ```, ```OCNDIAG_MVO_PM_KAPPAZ```, ```OCNDIAG_MVO_PM_VECV```, ```OCNDIAG_MVO_PM_BASINAVGTS```, ```OCNDIAG_MVO_PM_REGIONALTS```, ```OCNDIAG_MOMTS_PM_GA```
