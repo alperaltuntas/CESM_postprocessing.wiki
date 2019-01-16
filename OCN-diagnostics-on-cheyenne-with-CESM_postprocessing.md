@@ -54,6 +54,7 @@ Create a postprocessing instance for a CESM case using the create_postprocess sc
     create_postprocess --caseroot [fully-qualified-path-to-caseroot]
 
 ### Step 4. 
+
 CD into the directory you provided when executing create_postprocess. Within the directory, you will see a number of XML files and job submission scripts. These files include parameters to configure the diagnostics tool. Each parameter in these files is preceded by its description and valid values. For ocean diagnostics, the following two XML files are to be edited:
 
 1. **env_postprocess.xml:** This is the main configuration file. It includes some general parameters such as case name and archive directory. Change the values of the following parameters in env_postprocess.xml file:
@@ -74,6 +75,8 @@ CD into the directory you provided when executing create_postprocess. Within the
 
     ```GLOBAL_REMOTE_WEBDIR:``` If you plan to post your diagnostics online (and make available to external users), set this to 
 ```/project/diagnostics/external/MOM/$CASE/```
+
+    **Note:** You may find an example ```env_postprocess.xml``` for a MOM6 run at ```/glade/work/altuntas/cesm.diags/c.c2b6.CNYF.T62_t061.long_run.002/env_postprocess.xml```
 
     **Note** for CASEROOT: Do not change CASEROOT value even if you have not created the postprocessing instance within the actual caseroot.
 
@@ -131,6 +134,9 @@ CD into the directory you provided when executing create_postprocess. Within the
     ```OCNDIAG_TSERIES_YEAR1```: Model start year for timeseries diagnostics
 
     - For MOM6, some of the diagnostics are not available yet. Set the following parameters to ```FALSE```, in order to exclude the corresponding unavailable diagnostics.: ```OCNDIAG_MVO_PM_FLD3DZA```, ```OCNDIAG_MVO_PM_MOC```, ```OCNDIAG_MVO_PM_WBC```, ```OCNDIAG_MVO_PM_SEAS```, ```OCNDIAG_MVO_PM_PASSIVEZ```, ```OCNDIAG_MVO_PM_VELISOPZ```, ```OCNDIAG_MVO_PM_KAPPAZ```, ```OCNDIAG_MVO_PM_VECV```, ```OCNDIAG_MVO_PM_BASINAVGTS```, ```OCNDIAG_MVO_PM_REGIONALTS```, ```OCNDIAG_MOMTS_PM_GA```
+
+
+    **Note:** You may find an example ```env_diags_ocn.xml``` file for a MOM6 run at ```/glade/work/altuntas/cesm.diags/c.c2b6.CNYF.T62_t061.long_run.002/env_diags_ocn.xml```
 
 ### Step 5. 
 
