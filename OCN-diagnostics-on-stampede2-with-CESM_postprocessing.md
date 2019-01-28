@@ -1,6 +1,6 @@
 ### Step 1. 
 
-Add the directory to the diagnostics tool as an environment variable on cheyenne as follows: 
+Add the directory to the diagnostics tool as an environment variable on stampede2 as follows: 
 (Change ```[path-to-CESM_postprocessing]``` in the following commands to the actual path of your CESM_postprocessing copy)
 
 - For tcsh users, add the following lines in your .tcshrc:
@@ -134,6 +134,6 @@ Replace ```None``` in the above line with your project code. Then, submit the jo
 
       firefox index.html
 
-  Note: Make sure to provide -Y flag when running the ssh command to connect to cheyenne. Otherwise, graphics applications like firefox won’t work.
+  Note: Make sure to provide -Y flag when running the ssh command to connect to stampede2. Otherwise, graphics applications like firefox won’t work.
 
 	
