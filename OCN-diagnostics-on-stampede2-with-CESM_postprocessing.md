@@ -1,7 +1,6 @@
 ### Step 1. 
 
-Add the directory to the diagnostics tool as an environment variable on stampede2 as follows: 
-(Change ```[path-to-CESM_postprocessing]``` in the following commands to the actual path of your CESM_postprocessing copy)
+Add the directory to the diagnostics tool as an environment variable on stampede2 as follows:
 
 - For tcsh users, add the following lines in your .tcshrc:
     ```
