@@ -81,9 +81,9 @@ CD into the directory you provided when executing create_postprocess. Within the
 
     ```OCNDIAG_VERTICAL```: For high-res runs (tx0.1v2), set this to ```62```
 
-    ```OCNDIAG_FLUXOBSDIR_CPL7```:  For high-res runs (tx0.1v2), set this to ```"$OCNDIAG_OBSROOTPATH/fluxes/Data/a.b27.03"```
+    ```OCNDIAG_FLUXOBSDIR_CPL7```:  For high-res runs (tx0.1v2), set this to ```"$OCNDIAG_OBSROOTPATH/fluxes/Data_hires/a.e13.AIAF.T62_t12.001"```
 
-    ```OCNDIAG_FLUXOBSFILE_CPL7```: For high-res runs (tx0.1v2), set this to ```""a.e13.AIAF.T62_t12.001.cpl.ha.1982-2007.nc"```
+    ```OCNDIAG_FLUXOBSFILE_CPL7```: For high-res runs (tx0.1v2), set this to ```"a.e13.AIAF.T62_t12.001.cpl.ha.1982-2007.nc"```
 
     ```OCNDIAG_YEAR0```: Model start year for diagnostics
 
