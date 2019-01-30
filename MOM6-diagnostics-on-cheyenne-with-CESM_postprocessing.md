@@ -1,3 +1,8 @@
+Note: Before running your case, make sure to turn on the short term archiver:
+```
+./xmlchange DOUT_S=TRUE
+```
+
 ### Step 0. 
 Install CESM_postprocessing (MOM6 branch) as follows:
 
