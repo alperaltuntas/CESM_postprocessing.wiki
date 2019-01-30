@@ -2,12 +2,13 @@
 Install CESM_postprocessing (MOM6 branch) as follows:
 
 - First, clone the following repository:
-https://github.com/alperaltuntas/CESM_postprocessing.git
-
+```
+git clone https://github.com/alperaltuntas/CESM_postprocessing.git
+```
 - Now, build the tool as follows: (make sure you are working with Python 2!)
 ```
-	cd CESM_postprocessing
-	./create_python_env -machine cheyenne
+cd CESM_postprocessing
+./create_python_env -machine cheyenne
 ```
 ### Step 1. 
 
@@ -53,6 +54,7 @@ Create a postprocessing instance for a CESM case using the create_postprocess sc
 
     create_postprocess --caseroot [fully-qualified-path-to-caseroot]
 
+Note: If you specify the actual CESM caseroot as your postrocessing caseroot at this step, all of the postprocessing-related configuration files will be placed in ```postprocess/``` directory within the caseroot.
 ### Step 4. 
 
 CD into the directory you provided when executing create_postprocess. Within the directory, you will see a number of XML files and job submission scripts. These files include parameters to configure the diagnostics tool. Each parameter in these files is preceded by its description and valid values. For ocean diagnostics, the following two XML files are to be edited:
