@@ -1,3 +1,5 @@
+# Creating a diagnostics case:
+
 ## Step:0 - Install a local copy of asaptools
 **Note:** This step is needed only the first time you run the tool.
 
@@ -21,32 +23,35 @@
 
     create_postprocess -case [your-case-directory]
 
-## Step:3 - Edit env_postprocess.xml and env_diags_ocn.xml files
+
+# Ocean Diagnostics:
+
+## Step:1 - Edit env_postprocess.xml and env_diags_ocn.xml files
 *see the files in the following directory as an example:*
 
     /scratch/user/altuntas/g.e20.G.TL319_t13.control.001_contd
 
-## Step:4 - Generate average files
-### Step:4.1:
+## Step:2 - Generate average files
+### Step:2.1:
 *Enter your project id in ocn_averages file by replacing "None" in the following line with your project id:*
 
     #BSUB -P None
 
 **Note:** depending on the duration of the simulation, you may also need to increase the wallclock time.
 
-### Step:4.2 - Submit the job:
+### Step:2.2 - Submit the job:
 
     bsub < ocn_averages
 
-### Step:4.3
+### Step:2.3
 Check the latest log file to see if averaging was completed successfully: [your-case-directory]/logs/
 
-## Step:5 - Generate the diagnostics
-### Step:5.1:
+## Step:3 - Generate the diagnostics
+### Step:3.1:
 *Enter your project id in ocn_diagnostics file by replacing "None" in the following line with your project id:*
 
     #BSUB -P None
 
-### Step:5.2 - Submit the job:
+### Step:3.2 - Submit the job:
 
     bsub < ocn_diagnostics
