@@ -48,4 +48,12 @@ python setup.py install
 cd ..
 ```
 
-- Finally, open ```./Machines/ada_modules/```. Uncomment lines 13-17, and replace all occurences of `[YOUR-CESM-PP-DIR]` with the actual directory of your CESM_postprocessing copy.
+- Open ```./Machines/ada_modules/```. Uncomment lines 13-17, and replace all occurences of `[YOUR-CESM-PP-DIR]` with the actual directory of your CESM_postprocessing copy.
+
+## 6. Check if installation is successful:
+
+Finally, while your virtualenv is active, run the following script to see if any vital Python library is missing:
+```
+python /scratch/user/altuntas/check_diags_libs.py
+```
+
